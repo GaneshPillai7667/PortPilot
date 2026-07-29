@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     host: str = "127.0.0.1"
     port: int = 8000
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
-    frontend_dist_dir: str = "../frontend/dist"
+    frontend_dist_dir: str = "../../frontend/dist"
 
     @property
     def cors_origin_list(self) -> list[str]:

@@ -7,6 +7,22 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="PortPilot - System administration dashboard for monitoring hosts, ports, processes and network activity." />
     <title>PortPilot</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("portpilot-theme");
+          var resolved =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          var root = document.documentElement;
+          if (resolved === "dark") root.classList.add("dark");
+          root.setAttribute("data-theme", resolved);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
