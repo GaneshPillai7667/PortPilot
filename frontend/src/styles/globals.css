@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 20% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 20% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 20% 12%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 220 16% 96%;
+    --secondary-foreground: 222 20% 16%;
+
+    --muted: 220 16% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 220 16% 94%;
+    --accent-foreground: 222 20% 16%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 71% 35%;
+    --success-foreground: 210 40% 98%;
+    --warning: 38 92% 45%;
+    --warning-foreground: 40 30% 10%;
+    --info: 199 89% 42%;
+    --info-foreground: 210 40% 98%;
+
+    --border: 220 14% 90%;
+    --input: 220 14% 90%;
+    --ring: 221 83% 53%;
+
+    --chart-1: 221 83% 53%;
+    --chart-2: 142 71% 35%;
+    --chart-3: 38 92% 45%;
+    --chart-4: 271 68% 58%;
+    --chart-5: 199 89% 42%;
+
+    --sidebar: 220 20% 99%;
+    --sidebar-foreground: 222 20% 16%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 220 16% 94%;
+    --sidebar-accent-foreground: 222 20% 16%;
+    --sidebar-border: 220 14% 90%;
+    --sidebar-ring: 221 83% 53%;
+
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 222 20% 10%;
+    --foreground: 210 20% 92%;
+
+    --card: 222 18% 14%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 222 18% 14%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 217 91% 64%;
+    --primary-foreground: 222 30% 10%;
+
+    --secondary: 222 16% 18%;
+    --secondary-foreground: 210 20% 92%;
+
+    --muted: 222 16% 18%;
+    --muted-foreground: 220 10% 65%;
+
+    --accent: 222 16% 20%;
+    --accent-foreground: 210 20% 92%;
+
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 210 20% 96%;
+
+    --success: 142 60% 45%;
+    --success-foreground: 222 30% 10%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 40 30% 10%;
+    --info: 199 89% 58%;
+    --info-foreground: 222 30% 10%;
+
+    --border: 222 16% 22%;
+    --input: 222 16% 22%;
+    --ring: 217 91% 64%;
+
+    --chart-1: 217 91% 64%;
+    --chart-2: 142 60% 45%;
+    --chart-3: 38 92% 55%;
+    --chart-4: 271 68% 68%;
+    --chart-5: 199 89% 58%;
+
+    --sidebar: 222 20% 12%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 217 91% 64%;
+    --sidebar-primary-foreground: 222 30% 10%;
+    --sidebar-accent: 222 16% 20%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 222 16% 22%;
+    --sidebar-ring: 217 91% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    @apply bg-primary/20;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+/* Custom thin scrollbars for panels / tables */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Row highlight-flash when a table row's value changes between polls */
+@layer utilities {
+  .row-flash {
+    animation: row-flash-kf 1200ms ease-out;
+  }
+}
+
+@keyframes row-flash-kf {
+  0% {
+    background-color: hsl(var(--primary) / 0.16);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* Respect the user's reduced-motion preference globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
